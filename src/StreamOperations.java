@@ -33,5 +33,16 @@ public class StreamOperations {
         System.out.println("UC 2.5: First Employee with salary > 300000:");
         Employee firstEmployee = employeeList.stream().filter(e -> e.getSalary() > 300000).findFirst().orElse(null);
         System.out.println(firstEmployee);
+
+        // UC 2.6: Stream min and max
+        System.out.println("-------------------------------------------------");
+        System.out.println("UC 2.6: Min and Max Salary:");
+        Employee minSalaryEmployee = employeeList.stream().min(java.util.Comparator.comparing(Employee::getSalary))
+                .orElse(null);
+        System.out.println("Min Salary: " + minSalaryEmployee);
+
+        Employee maxSalaryEmployee = employeeList.stream().max(java.util.Comparator.comparing(Employee::getSalary))
+                .orElse(null);
+        System.out.println("Max Salary: " + maxSalaryEmployee);
     }
 }
