@@ -56,5 +56,14 @@ public class StreamOperations {
 
                 double averageSalary = employeeList.stream().mapToDouble(Employee::getSalary).average().orElse(0.0);
                 System.out.println("Average Salary: " + averageSalary);
+
+                // UC 2.8: Stream match operations
+                System.out.println("-------------------------------------------------");
+                System.out.println("UC 2.8: All Match and Any Match:");
+                boolean allMatch = employeeList.stream().allMatch(e -> e.getAge() > 30);
+                System.out.println("All employees > 30 years old: " + allMatch);
+
+                boolean anyMatch = employeeList.stream().anyMatch(e -> e.getAge() > 60);
+                System.out.println("Any employee > 60 years old: " + anyMatch);
         }
 }
