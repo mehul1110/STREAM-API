@@ -22,5 +22,10 @@ public class StreamOperations {
         List<String> employeeNames = employeeList.stream().map(employee -> employee.getName())
                 .collect(java.util.stream.Collectors.toList());
         System.out.println(employeeNames);
+
+        // UC 2.4: Stream filter operation
+        System.out.println("-------------------------------------------------");
+        System.out.println("UC 2.4: Employees with salary > 300000:");
+        employeeList.stream().filter(e -> e.getSalary() > 300000).forEach(System.out::println);
     }
 }
