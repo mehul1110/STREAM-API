@@ -65,5 +65,11 @@ public class StreamOperations {
 
                 boolean anyMatch = employeeList.stream().anyMatch(e -> e.getAge() > 60);
                 System.out.println("Any employee > 60 years old: " + anyMatch);
+
+                // UC 2.9: Stream sorting operation
+                System.out.println("-------------------------------------------------");
+                System.out.println("UC 2.9: Sorted Employees by Age:");
+                employeeList.stream().sorted(java.util.Comparator.comparingInt(Employee::getAge))
+                                .forEach(System.out::println);
         }
 }
