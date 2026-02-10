@@ -27,5 +27,11 @@ public class StreamOperations {
         System.out.println("-------------------------------------------------");
         System.out.println("UC 2.4: Employees with salary > 300000:");
         employeeList.stream().filter(e -> e.getSalary() > 300000).forEach(System.out::println);
+
+        // UC 2.5: Stream findFirst operation
+        System.out.println("-------------------------------------------------");
+        System.out.println("UC 2.5: First Employee with salary > 300000:");
+        Employee firstEmployee = employeeList.stream().filter(e -> e.getSalary() > 300000).findFirst().orElse(null);
+        System.out.println(firstEmployee);
     }
 }
