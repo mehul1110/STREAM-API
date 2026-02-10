@@ -15,5 +15,12 @@ public class StreamOperations {
         System.out.println("-------------------------------------------------");
         System.out.println("UC 2.2: Employee Names using map:");
         employeeList.stream().map(employee -> employee.getName()).forEach(System.out::println);
+
+        // UC 2.3: Stream collect to list
+        System.out.println("-------------------------------------------------");
+        System.out.println("UC 2.3: Collected Employee Names:");
+        List<String> employeeNames = employeeList.stream().map(employee -> employee.getName())
+                .collect(java.util.stream.Collectors.toList());
+        System.out.println(employeeNames);
     }
 }
